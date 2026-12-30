@@ -44,3 +44,26 @@ def test_live_roundtrip_isolation_refresh_and_rollback():
                     session.run('MATCH (a:KGEntity {project_id:$p})-[r]->(b:KGEntity {project_id:$p}) WHERE r.kg_managed=true OR type(r)="KG_ACCEPT_TEST" DELETE r',p=p).consume()
                     session.run('MATCH (n:KGEntity {project_id:$p}) DELETE n',p=p).consume()
                     session.run('MATCH (p:KGProject {id:$p}) DELETE p',p=p).consume()
+
+
+def test_live_vector_index_and_stale_rejection():
+    from knowledge_platform.assistant.vector import Neo4jVectors,names,DIM
+    p='accept-vector-'+uuid.uuid4().hex[:10];g=rebase(sample('banking'),p)
+    class FakeEmbedding:
+        embedding_model='text-embedding-3-small'
+        def embed(self,texts):
+            return [[1.0]+[0.0]*(DIM-1) for _ in texts]
+    with Neo4jStore.from_env() as s:
+        label,index=names(p)
+        try:
+            s.load(g,p);v=Neo4jVectors(s,s.snapshot(p),FakeEmbedding());r=v.build();assert r['documents']>0
+            rows=v.search('balance',3);assert rows and all(i.startswith('project:'+p+':') for i,_ in rows)
+            changed=deepcopy(g);changed['coverage']['acceptance_change']=True;s.load(changed,p)
+            with pytest.raises(ContractError):Neo4jVectors(s,s.snapshot(p),FakeEmbedding()).search('balance',3)
+        finally:
+            with s.driver.session(database=s.database) as session:
+                session.run(f'DROP INDEX {index} IF EXISTS').consume()
+                session.run(f'MATCH (n:{label} {{project_id:$p}}) DELETE n',p=p).consume()
+                session.run('MATCH (a:KGEntity {project_id:$p})-[r]->(b:KGEntity {project_id:$p}) WHERE r.kg_managed=true DELETE r',p=p).consume()
+                session.run('MATCH (n:KGEntity {project_id:$p}) DELETE n',p=p).consume()
+                session.run('MATCH (n:KGProject {id:$p}) DELETE n',p=p).consume()

@@ -1,2 +1,2 @@
-"""Generic Phase 6 graph tools; independent of the business domain."""
-__version__ = '0.1.0'
+"""Repository-independent knowledge graph and AI assistant."""
+__version__ = "0.3.0"

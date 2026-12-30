@@ -1,0 +1,10 @@
+....................s.....................ss.........................    [100%]
+66 passed, 3 skipped in 0.56s
+insurance answers 20/20 lexical Hit@5 92.0%
+banking answers 5/5 lexical Hit@5 100.0%
+retail answers 5/5 lexical Hit@5 100.0%
+Report: runtime/offline-ai-acceptance.json
+insurance 678 nodes 1076 relationships 8/8 paths
+banking 15 nodes 19 relationships 2/2 paths
+retail 30 nodes 50 relationships 2/2 paths
+OFFLINE SNAPSHOT ACCEPTANCE PASSED

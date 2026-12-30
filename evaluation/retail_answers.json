@@ -1,0 +1,77 @@
+[
+  {
+    "id": "A01",
+    "question": "Is there a downstream data dependency path from retail_catalog.products to GET /inventory/stock?",
+    "plan": {
+      "op": "path",
+      "entity": "project:retail:table:catalog:retail_catalog:products",
+      "target": "project:retail:api:shop:GET:/inventory/stock:api/StockController.java:shop.StockController:list:"
+    },
+    "expected_entities": [
+      "project:retail:table:catalog:retail_catalog:products",
+      "project:retail:api:shop:GET:/inventory/stock:api/StockController.java:shop.StockController:list:"
+    ],
+    "expected_status": [
+      "answered"
+    ]
+  },
+  {
+    "id": "A02",
+    "question": "Is there a downstream data dependency path from GET /inventory/stock to retail_catalog.products?",
+    "plan": {
+      "op": "path",
+      "entity": "project:retail:api:shop:GET:/inventory/stock:api/StockController.java:shop.StockController:list:",
+      "target": "project:retail:table:catalog:retail_catalog:products"
+    },
+    "expected_entities": [],
+    "expected_status": [
+      "insufficient_evidence"
+    ]
+  },
+  {
+    "id": "A03",
+    "question": "Which pipeline writes to retail_catalog.stock?",
+    "plan": {
+      "op": "neighbors",
+      "entity": "project:retail:table:catalog:retail_catalog:stock",
+      "kind": "Pipeline",
+      "relation": "WRITES_TO",
+      "edge_direction": "incoming"
+    },
+    "expected_entities": [
+      "project:retail:table:catalog:retail_catalog:stock",
+      "project:retail:pipeline:shop:refresh_stock"
+    ],
+    "expected_status": [
+      "answered"
+    ]
+  },
+  {
+    "id": "A04",
+    "question": "List the retail API routes.",
+    "plan": {
+      "op": "inventory",
+      "kind": "API"
+    },
+    "expected_entities": [
+      "project:retail:api:shop:GET:/inventory/stock:api/StockController.java:shop.StockController:list:"
+    ],
+    "expected_status": [
+      "answered"
+    ]
+  },
+  {
+    "id": "A05",
+    "question": "List the retail databases.",
+    "plan": {
+      "op": "inventory",
+      "kind": "Database"
+    },
+    "expected_entities": [
+      "project:retail:database:catalog"
+    ],
+    "expected_status": [
+      "answered"
+    ]
+  }
+]

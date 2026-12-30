@@ -1,3 +1,83 @@
+> **v0.3.0 final refinement:** existing users should follow [the v0.3 upgrade, validation and UI guide](docs/upgrade-v0.3.md). It supersedes older v0.1/v0.2 setup and testing guidance below. Preserve your existing `.env`, graph, embeddings and baseline reports.
+
+# Enterprise Knowledge Platform v0.2.0 — Phases 6–11
+
+This is an upgrade of repository 5, not a sixth repository. The existing graph CLI, storage contract, compose volume and test suite are retained. New package `knowledge_platform.assistant` contains the bounded LangGraph/OpenAI workflow, BM25/vector/RRF retrieval, local FastAPI browser UI, and evaluation scripts. The older detailed Phase 6 README follows below.
+
+## Upgrade safely (Mac)
+
+From your existing workspace, extract the ZIP into a *temporary directory*, then copy source files into the existing repository. Do not replace `.git`, `.env`, `.venv`, or `runtime`. Review any local edits before copying. Do not use `unzip -n` directly over the old code (it skips upgrades).
+
+```bash
+cd ~/Developer/enterprise-data-lineage
+STAGE=$(mktemp -d)
+unzip -q ~/Downloads/enterprise-knowledge-platform-v0.2.0.zip -d "$STAGE"
+rsync -av --exclude='.git' --exclude='.env' --exclude='.venv' --exclude='runtime' "$STAGE/enterprise-knowledge-platform/" enterprise-knowledge-platform/
+cd enterprise-knowledge-platform
+source .venv/bin/activate
+python -m pip install -e '.[neo4j,ai,test]'
+python -m pytest -q
+```
+
+If `.venv` is missing, create it with `python3.13 -m venv .venv`. Existing graph data and passwords are unchanged. If Phase 6 has not completed, follow the original setup below. `docker compose up -d` then `python -m knowledge_platform ping` confirm local connection.
+
+## No API key needed for offline checks
+
+Ensure Phase 5 v0.2 runtime snapshots exist (regenerate from the processing repo if stale). Then:
+
+```bash
+python scripts/validate_workspace.py
+python scripts/accept_ai.py --out runtime/offline-ai-acceptance.json
+```
+
+Offline mode does not test actual LangGraph routing or OpenAI. Real LangGraph tests with fake model run when installed; live Neo4j tests are opt-in. Run `KG_RUN_LIVE=1 python -m pytest -q -m live` after Neo4j is ready. This now includes a temporary vector-index test with deterministic fake embeddings, not OpenAI.
+
+## Run the actual AI assistant
+
+Open the existing `.env` privately (do not commit it). Add the actual values, preserving existing Neo4j settings:
+
+```dotenv
+OPENAI_API_KEY=YOUR_PRIVATE_KEY
+OPENAI_MODEL=gpt-4.1-mini
+OPENAI_EMBEDDING_MODEL=text-embedding-3-small
+```
+
+Set an available Chat Completions-compatible JSON-output model if the example model is not available to your key. Only the `--allow-openai` flag permits billable calls; it also authorizes sending questions and selected technical metadata to OpenAI. Do not send proprietary or sensitive repositories without approval. No raw source, business rows, credentials or arbitrary database queries are intentionally sent.
+
+```bash
+# Ensure all three projects are loaded. This refreshes demo namespaces only.
+python scripts/validate_workspace.py --live
+# First test the agent without paid embeddings; only planning and evidence selection call OpenAI.
+python -m knowledge_platform.assistant --project insurance --allow-openai ask 'Which stored procedure writes to dbo.customers?'
+# Build vector indexes (billable embeddings; one per project).
+for p in insurance banking retail; do
+  python -m knowledge_platform.assistant --project "$p" --allow-openai index || break
+done
+# Start local UI, now with hybrid search for discovery questions.
+python -m knowledge_platform.assistant --allow-openai --mode hybrid serve --projects insurance banking retail
+```
+
+Open http://127.0.0.1:8090. Use the browser project selector, ask a question, inspect evidence, choose exact IDs for ambiguous names, and use the independent graph explorer. Stop the server with Control+C. For a no-API browser demonstration, omit `--allow-openai --mode hybrid`; the interface then uses deterministic search and graph browsing only.
+
+Index once per project and rebuild after changing the graph or embedding model. Stale/missing indexes fail closed; use `--mode lexical` to proceed without embeddings. No cloud deployment or Azure subscription is required. OpenAI API usage is billable.
+
+## Final AI evaluation
+
+```bash
+# Optional but important: actual model + vector evaluation (billable, multiple calls).
+python scripts/accept_ai.py --allow-openai --out runtime/live-ai-acceptance.json
+```
+
+Use `--build-index` with the evaluation script only if indexes have not been built or are stale. The report gives all 30 answer cases, 31 retrieval cases for each retrieval mode, model usage, timings and reference validity; nonzero exit means a curated case failed. Review failures rather than claiming perfect LLM accuracy. Offline benchmark supplies plans; live benchmark evaluates model-generated plans. Run only against the synthetic demonstration projects.
+
+Read `docs/ai-architecture.md` and `docs/final-demo.md`. The implementation replaces the optional .NET UI with a small local browser interface, uses deterministic factual rendering (not free-form unsupported claims), and does not claim production multi-tenant access control. Live AI and vector validation have not been executed in the authoring environment.
+
+## Publish changes
+
+Review `git status` and `git diff`. Verify `git check-ignore .env runtime/live-ai-acceptance.json`; never commit keys or private metadata. In the existing public repository, `git add .`, review the staged diff, then `git commit -m "Complete local agentic AI and GraphRAG prototype"` and `git push`. No new repository is required.
+
+---
+
 # Enterprise Knowledge Platform — Phase 6 (v0.1.0)
 
 A local, repository-agnostic Neo4j knowledge graph, built on the metadata v2.0 produced by Phase 5 v0.2. No Azure subscription, OpenAI calls, new SQL databases, or cloud deployment. The three demonstration projects are *inputs*, not core dependencies. The graph stores metadata, not customer business records. The original source snapshots contain static declarations and inferences, not proof of runtime execution.

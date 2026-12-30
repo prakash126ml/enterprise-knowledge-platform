@@ -1,0 +1,13 @@
+v0.3.0 authoring verification
+============================
+Base: v0.2 release plus previous strict planner hotfix and vector parameter fix.
+Full offline suite: 88 passed, 3 skipped (actual LangGraph runtime and two live Neo4j tests).
+Actual source archive snapshots: insurance 678/1076, banking 15/19, retail 30/50.
+Expanded supplied-plan answer benchmark: insurance 22/22; banking 5/5; retail 5/5.
+Lexical retrieval unchanged: insurance 23/25; banking 3/3; retail 3/3.
+Actual local Python source hash verification: 35 insurance module files verified in regenerated archive snapshot.
+The two new module-discovery questions return the expected runner module; the responsibility match includes the verified module docstring and symbols.
+Chromium DOM smoke checks using actual FastAPI TestClient + simulated graph storage (no localhost network): six checks passed (module, graph/inspector, lineage, impact, evaluation dashboard, project switch/inventory).
+Original uploaded baseline report used privately for dashboard validation; not included in release.
+Localhost browser navigation blocked by administrator. No installed LangGraph, Neo4j driver or OpenAI SDK/service in authoring environment. No new live v0.3 metrics claimed.
+No extra dependencies for v0.3. Existing vector corpus and graph contract unchanged.

@@ -1,0 +1,32 @@
+[
+  {
+    "id": "A21",
+    "question": "Which Python module orchestrates the local pipelines?",
+    "plan": {
+      "op": "search",
+      "kind": "PythonModule"
+    },
+    "expected_entities": [
+      "project:insurance:python:enterprise-data-factory:src/lineage_factory/runner.py"
+    ],
+    "expected_status": [
+      "answered"
+    ],
+    "case_group": "additional"
+  },
+  {
+    "id": "A22",
+    "question": "Find the Python module runner.py in the enterprise-data-factory repository.",
+    "plan": {
+      "op": "search",
+      "kind": "PythonModule"
+    },
+    "expected_entities": [
+      "project:insurance:python:enterprise-data-factory:src/lineage_factory/runner.py"
+    ],
+    "expected_status": [
+      "answered"
+    ],
+    "case_group": "additional"
+  }
+]

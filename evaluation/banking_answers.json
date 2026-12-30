@@ -1,0 +1,74 @@
+[
+  {
+    "id": "A01",
+    "question": "Is there a downstream data dependency path from public.accounts to public.balance_report?",
+    "plan": {
+      "op": "path",
+      "entity": "project:banking:table:ledger-db:public:accounts",
+      "target": "project:banking:view:ledger-db:public:balance_report"
+    },
+    "expected_entities": [
+      "project:banking:table:ledger-db:public:accounts",
+      "project:banking:view:ledger-db:public:balance_report"
+    ],
+    "expected_status": [
+      "answered"
+    ]
+  },
+  {
+    "id": "A02",
+    "question": "Is there a downstream data dependency path from public.balance_report to public.accounts?",
+    "plan": {
+      "op": "path",
+      "entity": "project:banking:view:ledger-db:public:balance_report",
+      "target": "project:banking:table:ledger-db:public:accounts"
+    },
+    "expected_entities": [],
+    "expected_status": [
+      "insufficient_evidence"
+    ]
+  },
+  {
+    "id": "A03",
+    "question": "Which views read public.daily_balances?",
+    "plan": {
+      "op": "neighbors",
+      "entity": "project:banking:table:ledger-db:public:daily_balances",
+      "kind": "View",
+      "relation": "READS_FROM",
+      "edge_direction": "incoming"
+    },
+    "expected_entities": [
+      "project:banking:table:ledger-db:public:daily_balances",
+      "project:banking:view:ledger-db:public:balance_report"
+    ],
+    "expected_status": [
+      "answered"
+    ]
+  },
+  {
+    "id": "A04",
+    "question": "List the banking databases.",
+    "plan": {
+      "op": "inventory",
+      "kind": "Database"
+    },
+    "expected_entities": [
+      "project:banking:database:ledger-db"
+    ],
+    "expected_status": [
+      "answered"
+    ]
+  },
+  {
+    "id": "A05",
+    "question": "Show unresolved metadata extraction issues.",
+    "plan": {
+      "op": "review"
+    },
+    "expected_entities": [],
+    "expected_status": [
+      "insufficient_evidence"
+    ]
+  }
+]
