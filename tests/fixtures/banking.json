@@ -1,0 +1,730 @@
+{
+  "schema_version": "2.0",
+  "project_id": "banking",
+  "nodes": [
+    {
+      "id": "project:banking:database:ledger-db",
+      "kind": "Database",
+      "name": "bank_ledger",
+      "properties": {
+        "connection_id": "ledger-db",
+        "engine": "postgresql"
+      },
+      "evidence": [
+        {
+          "repository": "ledger",
+          "path": "migrations/v3/ledger.sql",
+          "line_start": 1,
+          "line_end": 1,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "21d6bc9825f6fb53bd19377a0402925d379899b652eb55531fcc4e7d0c971fc6",
+          "method": "sql_declaration"
+        },
+        {
+          "repository": "ledger",
+          "path": "migrations/v3/ledger.sql",
+          "line_start": 2,
+          "line_end": 2,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "21d6bc9825f6fb53bd19377a0402925d379899b652eb55531fcc4e7d0c971fc6",
+          "method": "sql_declaration"
+        },
+        {
+          "repository": "ledger",
+          "path": "migrations/v3/ledger.sql",
+          "line_start": 3,
+          "line_end": 3,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "21d6bc9825f6fb53bd19377a0402925d379899b652eb55531fcc4e7d0c971fc6",
+          "method": "sql_declaration"
+        }
+      ]
+    },
+    {
+      "id": "project:banking:file:ledger:migrations/v3/ledger.sql",
+      "kind": "SourceFile",
+      "name": "migrations/v3/ledger.sql",
+      "properties": {},
+      "evidence": [
+        {
+          "repository": "ledger",
+          "path": "migrations/v3/ledger.sql",
+          "line_start": 1,
+          "line_end": 1,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "21d6bc9825f6fb53bd19377a0402925d379899b652eb55531fcc4e7d0c971fc6",
+          "method": "source"
+        }
+      ]
+    },
+    {
+      "id": "project:banking:file:worker:jobs/nightly/snapshot.py",
+      "kind": "SourceFile",
+      "name": "jobs/nightly/snapshot.py",
+      "properties": {},
+      "evidence": [
+        {
+          "repository": "worker",
+          "path": "jobs/nightly/snapshot.py",
+          "line_start": 1,
+          "line_end": 1,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "1bbe9298a6687cd74186e21db421e3c954014b9061f577a6d1b3156afaad63b6",
+          "method": "source"
+        }
+      ]
+    },
+    {
+      "id": "project:banking:python:worker:jobs/nightly/snapshot.py",
+      "kind": "PythonModule",
+      "name": "jobs.nightly.snapshot",
+      "properties": {
+        "module": "jobs.nightly.snapshot"
+      },
+      "evidence": [
+        {
+          "repository": "worker",
+          "path": "jobs/nightly/snapshot.py",
+          "line_start": 1,
+          "line_end": 2,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "1bbe9298a6687cd74186e21db421e3c954014b9061f577a6d1b3156afaad63b6",
+          "method": "python_ast"
+        }
+      ]
+    },
+    {
+      "id": "project:banking:pythonfunction:worker:jobs/nightly/snapshot.py:None:refresh:1",
+      "kind": "PythonFunction",
+      "name": "refresh",
+      "properties": {
+        "module": "jobs.nightly.snapshot"
+      },
+      "evidence": [
+        {
+          "repository": "worker",
+          "path": "jobs/nightly/snapshot.py",
+          "line_start": 1,
+          "line_end": 2,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "1bbe9298a6687cd74186e21db421e3c954014b9061f577a6d1b3156afaad63b6",
+          "method": "python_ast"
+        }
+      ]
+    },
+    {
+      "id": "project:banking:repo:ledger",
+      "kind": "Repository",
+      "name": "ledger",
+      "properties": {},
+      "evidence": []
+    },
+    {
+      "id": "project:banking:repo:worker",
+      "kind": "Repository",
+      "name": "worker",
+      "properties": {},
+      "evidence": []
+    },
+    {
+      "id": "project:banking:schema:ledger-db:public",
+      "kind": "Schema",
+      "name": "public",
+      "properties": {
+        "connection_id": "ledger-db"
+      },
+      "evidence": [
+        {
+          "repository": "ledger",
+          "path": "migrations/v3/ledger.sql",
+          "line_start": 1,
+          "line_end": 1,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "21d6bc9825f6fb53bd19377a0402925d379899b652eb55531fcc4e7d0c971fc6",
+          "method": "sql_declaration"
+        },
+        {
+          "repository": "ledger",
+          "path": "migrations/v3/ledger.sql",
+          "line_start": 2,
+          "line_end": 2,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "21d6bc9825f6fb53bd19377a0402925d379899b652eb55531fcc4e7d0c971fc6",
+          "method": "sql_declaration"
+        },
+        {
+          "repository": "ledger",
+          "path": "migrations/v3/ledger.sql",
+          "line_start": 3,
+          "line_end": 3,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "21d6bc9825f6fb53bd19377a0402925d379899b652eb55531fcc4e7d0c971fc6",
+          "method": "sql_declaration"
+        }
+      ]
+    },
+    {
+      "id": "project:banking:table:ledger-db:public:accounts",
+      "kind": "Table",
+      "name": "accounts",
+      "properties": {
+        "connection_id": "ledger-db",
+        "engine": "postgresql",
+        "database": "bank_ledger",
+        "schema": "public"
+      },
+      "evidence": [
+        {
+          "repository": "ledger",
+          "path": "migrations/v3/ledger.sql",
+          "line_start": 1,
+          "line_end": 1,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "21d6bc9825f6fb53bd19377a0402925d379899b652eb55531fcc4e7d0c971fc6",
+          "method": "sql_declaration"
+        }
+      ]
+    },
+    {
+      "id": "project:banking:table:ledger-db:public:accounts:column:account_id",
+      "kind": "Column",
+      "name": "account_id",
+      "properties": {
+        "sql_type": "BIGINT",
+        "table_id": "project:banking:table:ledger-db:public:accounts"
+      },
+      "evidence": [
+        {
+          "repository": "ledger",
+          "path": "migrations/v3/ledger.sql",
+          "line_start": 1,
+          "line_end": 1,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "21d6bc9825f6fb53bd19377a0402925d379899b652eb55531fcc4e7d0c971fc6",
+          "method": "sql_column_declaration"
+        }
+      ]
+    },
+    {
+      "id": "project:banking:table:ledger-db:public:accounts:column:balance_cents",
+      "kind": "Column",
+      "name": "balance_cents",
+      "properties": {
+        "sql_type": "BIGINT",
+        "table_id": "project:banking:table:ledger-db:public:accounts"
+      },
+      "evidence": [
+        {
+          "repository": "ledger",
+          "path": "migrations/v3/ledger.sql",
+          "line_start": 1,
+          "line_end": 1,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "21d6bc9825f6fb53bd19377a0402925d379899b652eb55531fcc4e7d0c971fc6",
+          "method": "sql_column_declaration"
+        }
+      ]
+    },
+    {
+      "id": "project:banking:table:ledger-db:public:daily_balances",
+      "kind": "Table",
+      "name": "daily_balances",
+      "properties": {
+        "connection_id": "ledger-db",
+        "engine": "postgresql",
+        "database": "bank_ledger",
+        "schema": "public"
+      },
+      "evidence": [
+        {
+          "repository": "ledger",
+          "path": "migrations/v3/ledger.sql",
+          "line_start": 2,
+          "line_end": 2,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "21d6bc9825f6fb53bd19377a0402925d379899b652eb55531fcc4e7d0c971fc6",
+          "method": "sql_declaration"
+        }
+      ]
+    },
+    {
+      "id": "project:banking:table:ledger-db:public:daily_balances:column:account_id",
+      "kind": "Column",
+      "name": "account_id",
+      "properties": {
+        "sql_type": "BIGINT",
+        "table_id": "project:banking:table:ledger-db:public:daily_balances"
+      },
+      "evidence": [
+        {
+          "repository": "ledger",
+          "path": "migrations/v3/ledger.sql",
+          "line_start": 2,
+          "line_end": 2,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "21d6bc9825f6fb53bd19377a0402925d379899b652eb55531fcc4e7d0c971fc6",
+          "method": "sql_column_declaration"
+        }
+      ]
+    },
+    {
+      "id": "project:banking:table:ledger-db:public:daily_balances:column:balance_cents",
+      "kind": "Column",
+      "name": "balance_cents",
+      "properties": {
+        "sql_type": "BIGINT",
+        "table_id": "project:banking:table:ledger-db:public:daily_balances"
+      },
+      "evidence": [
+        {
+          "repository": "ledger",
+          "path": "migrations/v3/ledger.sql",
+          "line_start": 2,
+          "line_end": 2,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "21d6bc9825f6fb53bd19377a0402925d379899b652eb55531fcc4e7d0c971fc6",
+          "method": "sql_column_declaration"
+        }
+      ]
+    },
+    {
+      "id": "project:banking:view:ledger-db:public:balance_report",
+      "kind": "View",
+      "name": "balance_report",
+      "properties": {
+        "connection_id": "ledger-db",
+        "engine": "postgresql",
+        "database": "bank_ledger",
+        "schema": "public"
+      },
+      "evidence": [
+        {
+          "repository": "ledger",
+          "path": "migrations/v3/ledger.sql",
+          "line_start": 3,
+          "line_end": 3,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "21d6bc9825f6fb53bd19377a0402925d379899b652eb55531fcc4e7d0c971fc6",
+          "method": "sql_declaration"
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "id": "edge:04132fc8b3fcfcd2ba9dffa78aad2304ba1b3e03a012add4ea6de0618811ebf5",
+      "source": "project:banking:table:ledger-db:public:daily_balances",
+      "relation": "CONTAINS",
+      "target": "project:banking:table:ledger-db:public:daily_balances:column:account_id",
+      "confidence": "DECLARED",
+      "evidence": [
+        {
+          "repository": "ledger",
+          "path": "migrations/v3/ledger.sql",
+          "line_start": 2,
+          "line_end": 2,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "21d6bc9825f6fb53bd19377a0402925d379899b652eb55531fcc4e7d0c971fc6",
+          "method": "sql_column_declaration"
+        }
+      ]
+    },
+    {
+      "id": "edge:0dc4b45e063bbfb3a9ae52157a42a6375551df0d27f1386f308538a589e58b86",
+      "source": "project:banking:table:ledger-db:public:accounts",
+      "relation": "CONTAINS",
+      "target": "project:banking:table:ledger-db:public:accounts:column:balance_cents",
+      "confidence": "DECLARED",
+      "evidence": [
+        {
+          "repository": "ledger",
+          "path": "migrations/v3/ledger.sql",
+          "line_start": 1,
+          "line_end": 1,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "21d6bc9825f6fb53bd19377a0402925d379899b652eb55531fcc4e7d0c971fc6",
+          "method": "sql_column_declaration"
+        }
+      ]
+    },
+    {
+      "id": "edge:1f39cbc8f22c6ae4a9bd690422936f204df149c3591a53518380545c5ae2ce37",
+      "source": "project:banking:python:worker:jobs/nightly/snapshot.py",
+      "relation": "CONTAINS",
+      "target": "project:banking:pythonfunction:worker:jobs/nightly/snapshot.py:None:refresh:1",
+      "confidence": "DECLARED",
+      "evidence": [
+        {
+          "repository": "worker",
+          "path": "jobs/nightly/snapshot.py",
+          "line_start": 1,
+          "line_end": 2,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "1bbe9298a6687cd74186e21db421e3c954014b9061f577a6d1b3156afaad63b6",
+          "method": "python_ast"
+        }
+      ]
+    },
+    {
+      "id": "edge:20d2b7f9ffc22cfa28bcdf7913e22c24805ff72c6475d0dd68356ed5f99aa50d",
+      "source": "project:banking:schema:ledger-db:public",
+      "relation": "CONTAINS",
+      "target": "project:banking:table:ledger-db:public:accounts",
+      "confidence": "DECLARED",
+      "evidence": [
+        {
+          "repository": "ledger",
+          "path": "migrations/v3/ledger.sql",
+          "line_start": 1,
+          "line_end": 1,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "21d6bc9825f6fb53bd19377a0402925d379899b652eb55531fcc4e7d0c971fc6",
+          "method": "sql_declaration"
+        }
+      ]
+    },
+    {
+      "id": "edge:228a6f027c758a37d9c8f7063e06339a97cd5fbb8c919e16b4fa93f2200dbffb",
+      "source": "project:banking:file:ledger:migrations/v3/ledger.sql",
+      "relation": "CONTAINS",
+      "target": "project:banking:view:ledger-db:public:balance_report",
+      "confidence": "DECLARED",
+      "evidence": [
+        {
+          "repository": "ledger",
+          "path": "migrations/v3/ledger.sql",
+          "line_start": 3,
+          "line_end": 3,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "21d6bc9825f6fb53bd19377a0402925d379899b652eb55531fcc4e7d0c971fc6",
+          "method": "sql_declaration"
+        }
+      ]
+    },
+    {
+      "id": "edge:25a202bac07d19b0a4e1fea671808826352c0b265eebc5263c86f9a303762638",
+      "source": "project:banking:schema:ledger-db:public",
+      "relation": "CONTAINS",
+      "target": "project:banking:table:ledger-db:public:daily_balances",
+      "confidence": "DECLARED",
+      "evidence": [
+        {
+          "repository": "ledger",
+          "path": "migrations/v3/ledger.sql",
+          "line_start": 2,
+          "line_end": 2,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "21d6bc9825f6fb53bd19377a0402925d379899b652eb55531fcc4e7d0c971fc6",
+          "method": "sql_declaration"
+        }
+      ]
+    },
+    {
+      "id": "edge:348e7f7225cbe739cb273f3a2eacb329590236d5b73bc95612dc107113f2c12c",
+      "source": "project:banking:pythonfunction:worker:jobs/nightly/snapshot.py:None:refresh:1",
+      "relation": "READS_FROM",
+      "target": "project:banking:table:ledger-db:public:accounts",
+      "confidence": "INFERRED",
+      "evidence": [
+        {
+          "repository": "worker",
+          "path": "jobs/nightly/snapshot.py",
+          "line_start": 2,
+          "line_end": 2,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "1bbe9298a6687cd74186e21db421e3c954014b9061f577a6d1b3156afaad63b6",
+          "method": "python_sql_literal"
+        }
+      ]
+    },
+    {
+      "id": "edge:36014ccf16c2c9f74738c0c43f1c06fc3ee4aec603588ee1341c4113c827d369",
+      "source": "project:banking:file:ledger:migrations/v3/ledger.sql",
+      "relation": "CONTAINS",
+      "target": "project:banking:table:ledger-db:public:daily_balances",
+      "confidence": "DECLARED",
+      "evidence": [
+        {
+          "repository": "ledger",
+          "path": "migrations/v3/ledger.sql",
+          "line_start": 2,
+          "line_end": 2,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "21d6bc9825f6fb53bd19377a0402925d379899b652eb55531fcc4e7d0c971fc6",
+          "method": "sql_declaration"
+        }
+      ]
+    },
+    {
+      "id": "edge:3e50517e5c4fe4a28541beb62ed820a3eddb08602910ee177d196002cae73f41",
+      "source": "project:banking:pythonfunction:worker:jobs/nightly/snapshot.py:None:refresh:1",
+      "relation": "WRITES_TO",
+      "target": "project:banking:table:ledger-db:public:daily_balances",
+      "confidence": "INFERRED",
+      "evidence": [
+        {
+          "repository": "worker",
+          "path": "jobs/nightly/snapshot.py",
+          "line_start": 2,
+          "line_end": 2,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "1bbe9298a6687cd74186e21db421e3c954014b9061f577a6d1b3156afaad63b6",
+          "method": "python_sql_literal"
+        }
+      ]
+    },
+    {
+      "id": "edge:427b478f6eb5bd6be5b30f63a3f4192b10693b5413e882e649132328fbbc19b1",
+      "source": "project:banking:view:ledger-db:public:balance_report",
+      "relation": "READS_FROM",
+      "target": "project:banking:table:ledger-db:public:daily_balances",
+      "confidence": "INFERRED",
+      "evidence": [
+        {
+          "repository": "ledger",
+          "path": "migrations/v3/ledger.sql",
+          "line_start": 3,
+          "line_end": 3,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "21d6bc9825f6fb53bd19377a0402925d379899b652eb55531fcc4e7d0c971fc6",
+          "method": "sql_static"
+        }
+      ]
+    },
+    {
+      "id": "edge:4e62ed8e7369a297c7638ddf60bf5f6a2f167e384d6a6509f8223aec6a3977e9",
+      "source": "project:banking:table:ledger-db:public:accounts",
+      "relation": "CONTAINS",
+      "target": "project:banking:table:ledger-db:public:accounts:column:account_id",
+      "confidence": "DECLARED",
+      "evidence": [
+        {
+          "repository": "ledger",
+          "path": "migrations/v3/ledger.sql",
+          "line_start": 1,
+          "line_end": 1,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "21d6bc9825f6fb53bd19377a0402925d379899b652eb55531fcc4e7d0c971fc6",
+          "method": "sql_column_declaration"
+        }
+      ]
+    },
+    {
+      "id": "edge:70e4ce671420dbdbcbd547452dd789dd58200da1d04325e7e4dd139d17faa73b",
+      "source": "project:banking:table:ledger-db:public:daily_balances",
+      "relation": "CONTAINS",
+      "target": "project:banking:table:ledger-db:public:daily_balances:column:balance_cents",
+      "confidence": "DECLARED",
+      "evidence": [
+        {
+          "repository": "ledger",
+          "path": "migrations/v3/ledger.sql",
+          "line_start": 2,
+          "line_end": 2,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "21d6bc9825f6fb53bd19377a0402925d379899b652eb55531fcc4e7d0c971fc6",
+          "method": "sql_column_declaration"
+        }
+      ]
+    },
+    {
+      "id": "edge:aa3292913cc670f15948ed62131a9fddc4b6ab8e0befc2c75feb6719d785dce9",
+      "source": "project:banking:database:ledger-db",
+      "relation": "CONTAINS",
+      "target": "project:banking:schema:ledger-db:public",
+      "confidence": "DECLARED",
+      "evidence": [
+        {
+          "repository": "ledger",
+          "path": "migrations/v3/ledger.sql",
+          "line_start": 1,
+          "line_end": 1,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "21d6bc9825f6fb53bd19377a0402925d379899b652eb55531fcc4e7d0c971fc6",
+          "method": "sql_declaration"
+        },
+        {
+          "repository": "ledger",
+          "path": "migrations/v3/ledger.sql",
+          "line_start": 2,
+          "line_end": 2,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "21d6bc9825f6fb53bd19377a0402925d379899b652eb55531fcc4e7d0c971fc6",
+          "method": "sql_declaration"
+        },
+        {
+          "repository": "ledger",
+          "path": "migrations/v3/ledger.sql",
+          "line_start": 3,
+          "line_end": 3,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "21d6bc9825f6fb53bd19377a0402925d379899b652eb55531fcc4e7d0c971fc6",
+          "method": "sql_declaration"
+        }
+      ]
+    },
+    {
+      "id": "edge:bc094ffb4aeeed6ad04013f94e7c0ed1cac25e2c15eb777ef77d00cebc5afb6f",
+      "source": "project:banking:table:ledger-db:public:daily_balances",
+      "relation": "REFERENCES",
+      "target": "project:banking:table:ledger-db:public:accounts",
+      "confidence": "DECLARED",
+      "evidence": [
+        {
+          "repository": "ledger",
+          "path": "migrations/v3/ledger.sql",
+          "line_start": 2,
+          "line_end": 2,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "21d6bc9825f6fb53bd19377a0402925d379899b652eb55531fcc4e7d0c971fc6",
+          "method": "sql_static"
+        }
+      ]
+    },
+    {
+      "id": "edge:c6337e304e454ee3449ddbd40cafd1b27484ccc90f64cbe5b716d3b9a539bb49",
+      "source": "project:banking:repo:ledger",
+      "relation": "CONTAINS",
+      "target": "project:banking:file:ledger:migrations/v3/ledger.sql",
+      "confidence": "DECLARED",
+      "evidence": [
+        {
+          "repository": "ledger",
+          "path": "migrations/v3/ledger.sql",
+          "line_start": 1,
+          "line_end": 1,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "21d6bc9825f6fb53bd19377a0402925d379899b652eb55531fcc4e7d0c971fc6",
+          "method": "source"
+        }
+      ]
+    },
+    {
+      "id": "edge:ddbb7e568847ad3844bdd4f001d542240de5a0bf04dedce5475f5449a9eb31bd",
+      "source": "project:banking:repo:worker",
+      "relation": "CONTAINS",
+      "target": "project:banking:file:worker:jobs/nightly/snapshot.py",
+      "confidence": "DECLARED",
+      "evidence": [
+        {
+          "repository": "worker",
+          "path": "jobs/nightly/snapshot.py",
+          "line_start": 1,
+          "line_end": 1,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "1bbe9298a6687cd74186e21db421e3c954014b9061f577a6d1b3156afaad63b6",
+          "method": "source"
+        }
+      ]
+    },
+    {
+      "id": "edge:dfcd72a76bdef407c5f10cc850dacf9405e3a7c436df869528e8a90107106e6c",
+      "source": "project:banking:file:ledger:migrations/v3/ledger.sql",
+      "relation": "CONTAINS",
+      "target": "project:banking:table:ledger-db:public:accounts",
+      "confidence": "DECLARED",
+      "evidence": [
+        {
+          "repository": "ledger",
+          "path": "migrations/v3/ledger.sql",
+          "line_start": 1,
+          "line_end": 1,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "21d6bc9825f6fb53bd19377a0402925d379899b652eb55531fcc4e7d0c971fc6",
+          "method": "sql_declaration"
+        }
+      ]
+    },
+    {
+      "id": "edge:f03bd82f08f7e7fd54afbcea41ef75458e55477ff9c74142e3be96eb9bdc70c7",
+      "source": "project:banking:schema:ledger-db:public",
+      "relation": "CONTAINS",
+      "target": "project:banking:view:ledger-db:public:balance_report",
+      "confidence": "DECLARED",
+      "evidence": [
+        {
+          "repository": "ledger",
+          "path": "migrations/v3/ledger.sql",
+          "line_start": 3,
+          "line_end": 3,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "21d6bc9825f6fb53bd19377a0402925d379899b652eb55531fcc4e7d0c971fc6",
+          "method": "sql_declaration"
+        }
+      ]
+    },
+    {
+      "id": "edge:f7e660181a97e9b2fbf37007b82a8e16439ff5f4e556886d1f2e13541262ad57",
+      "source": "project:banking:file:worker:jobs/nightly/snapshot.py",
+      "relation": "CONTAINS",
+      "target": "project:banking:python:worker:jobs/nightly/snapshot.py",
+      "confidence": "DECLARED",
+      "evidence": [
+        {
+          "repository": "worker",
+          "path": "jobs/nightly/snapshot.py",
+          "line_start": 1,
+          "line_end": 1,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "1bbe9298a6687cd74186e21db421e3c954014b9061f577a6d1b3156afaad63b6",
+          "method": "source"
+        }
+      ]
+    }
+  ],
+  "unresolved": [],
+  "source_manifest": {
+    "ledger/migrations/v3/ledger.sql": "21d6bc9825f6fb53bd19377a0402925d379899b652eb55531fcc4e7d0c971fc6",
+    "worker/jobs/nightly/snapshot.py": "1bbe9298a6687cd74186e21db421e3c954014b9061f577a6d1b3156afaad63b6"
+  },
+  "repository_heads": {
+    "ledger": null,
+    "worker": null
+  },
+  "coverage": {
+    "files_by_adapter": {
+      "SQLAdapter": 1,
+      "PythonAdapter": 1
+    },
+    "issue_counts": {},
+    "snapshot": "full_rebuild"
+  }
+}

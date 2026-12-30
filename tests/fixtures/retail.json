@@ -1,0 +1,1639 @@
+{
+  "schema_version": "2.0",
+  "project_id": "retail",
+  "nodes": [
+    {
+      "id": "project:retail:activity:shop:refresh_stock:copy",
+      "kind": "Activity",
+      "name": "copy",
+      "properties": {
+        "activity_type": "Copy"
+      },
+      "evidence": [
+        {
+          "repository": "shop",
+          "path": "flows/copy.json",
+          "line_start": 1,
+          "line_end": 21,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "71c4c651ec9ebfa36baa8e081f28b7b37db0d4576014125d7bb94c7925ccf7e3",
+          "method": "adf_artifact"
+        }
+      ]
+    },
+    {
+      "id": "project:retail:api:shop:GET:/inventory/stock:api/StockController.java:shop.StockController:list:",
+      "kind": "API",
+      "name": "GET /inventory/stock",
+      "properties": {
+        "http_method": "GET",
+        "route": "/inventory/stock",
+        "repository": "shop"
+      },
+      "evidence": [
+        {
+          "repository": "shop",
+          "path": "api/StockController.java",
+          "line_start": 7,
+          "line_end": 7,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "6118d90828693a36b18bfeb0eed25950a592a3105e72670fb762c97d28f17280",
+          "method": "spring_mapping"
+        }
+      ]
+    },
+    {
+      "id": "project:retail:database:catalog",
+      "kind": "Database",
+      "name": "retail_catalog",
+      "properties": {
+        "connection_id": "catalog",
+        "engine": "mysql"
+      },
+      "evidence": [
+        {
+          "repository": "shop",
+          "path": "db/catalog.sql",
+          "line_start": 1,
+          "line_end": 1,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "514bb1a1bb5604a318f20b87d1093291309a8603c855d6b5549122f108a066cc",
+          "method": "sql_declaration"
+        },
+        {
+          "repository": "shop",
+          "path": "db/catalog.sql",
+          "line_start": 2,
+          "line_end": 2,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "514bb1a1bb5604a318f20b87d1093291309a8603c855d6b5549122f108a066cc",
+          "method": "sql_declaration"
+        },
+        {
+          "repository": "shop",
+          "path": "db/catalog.sql",
+          "line_start": 3,
+          "line_end": 3,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "514bb1a1bb5604a318f20b87d1093291309a8603c855d6b5549122f108a066cc",
+          "method": "sql_declaration"
+        },
+        {
+          "repository": "shop",
+          "path": "flows/connection.json",
+          "line_start": 1,
+          "line_end": 9,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "e978a22fe2f7908a0bd9b4ad58950d647ebe1375dde3acb6f928a5546b7db7f3",
+          "method": "adf_artifact"
+        }
+      ]
+    },
+    {
+      "id": "project:retail:dataset:shop:product_dataset",
+      "kind": "Dataset",
+      "name": "product_dataset",
+      "properties": {
+        "physical_id": "project:retail:table:catalog:retail_catalog:products"
+      },
+      "evidence": [
+        {
+          "repository": "shop",
+          "path": "flows/products.json",
+          "line_start": 1,
+          "line_end": 12,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "93a424c0d7165e1747ebf54022cc40d8b5f44495e9918bcaebf40dd39840c1b5",
+          "method": "adf_artifact"
+        }
+      ]
+    },
+    {
+      "id": "project:retail:dataset:shop:stock_dataset",
+      "kind": "Dataset",
+      "name": "stock_dataset",
+      "properties": {
+        "physical_id": "project:retail:table:catalog:retail_catalog:stock"
+      },
+      "evidence": [
+        {
+          "repository": "shop",
+          "path": "flows/stock.json",
+          "line_start": 1,
+          "line_end": 12,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "e69955f8bcfc70849594d7f7e95fa55b4a772d7952755cd674e85fda3d2f8cae",
+          "method": "adf_artifact"
+        }
+      ]
+    },
+    {
+      "id": "project:retail:file:shop:analytics/inspect_stock.py",
+      "kind": "SourceFile",
+      "name": "analytics/inspect_stock.py",
+      "properties": {},
+      "evidence": [
+        {
+          "repository": "shop",
+          "path": "analytics/inspect_stock.py",
+          "line_start": 1,
+          "line_end": 1,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "3554d45759709c24633eb64f70c65ffa0c25e493f31978573343957b696780ae",
+          "method": "source"
+        }
+      ]
+    },
+    {
+      "id": "project:retail:file:shop:api/StockController.java",
+      "kind": "SourceFile",
+      "name": "api/StockController.java",
+      "properties": {},
+      "evidence": [
+        {
+          "repository": "shop",
+          "path": "api/StockController.java",
+          "line_start": 1,
+          "line_end": 1,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "6118d90828693a36b18bfeb0eed25950a592a3105e72670fb762c97d28f17280",
+          "method": "source"
+        }
+      ]
+    },
+    {
+      "id": "project:retail:file:shop:api/StockRepository.java",
+      "kind": "SourceFile",
+      "name": "api/StockRepository.java",
+      "properties": {},
+      "evidence": [
+        {
+          "repository": "shop",
+          "path": "api/StockRepository.java",
+          "line_start": 1,
+          "line_end": 1,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "90c51c2064e61141e192bdf1025f2b4630b39239ed6c41148023e5a94979801a",
+          "method": "source"
+        }
+      ]
+    },
+    {
+      "id": "project:retail:file:shop:db/catalog.sql",
+      "kind": "SourceFile",
+      "name": "db/catalog.sql",
+      "properties": {},
+      "evidence": [
+        {
+          "repository": "shop",
+          "path": "db/catalog.sql",
+          "line_start": 1,
+          "line_end": 1,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "514bb1a1bb5604a318f20b87d1093291309a8603c855d6b5549122f108a066cc",
+          "method": "source"
+        }
+      ]
+    },
+    {
+      "id": "project:retail:file:shop:flows/connection.json",
+      "kind": "SourceFile",
+      "name": "flows/connection.json",
+      "properties": {},
+      "evidence": [
+        {
+          "repository": "shop",
+          "path": "flows/connection.json",
+          "line_start": 1,
+          "line_end": 1,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "e978a22fe2f7908a0bd9b4ad58950d647ebe1375dde3acb6f928a5546b7db7f3",
+          "method": "source"
+        }
+      ]
+    },
+    {
+      "id": "project:retail:file:shop:flows/copy.json",
+      "kind": "SourceFile",
+      "name": "flows/copy.json",
+      "properties": {},
+      "evidence": [
+        {
+          "repository": "shop",
+          "path": "flows/copy.json",
+          "line_start": 1,
+          "line_end": 1,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "71c4c651ec9ebfa36baa8e081f28b7b37db0d4576014125d7bb94c7925ccf7e3",
+          "method": "source"
+        }
+      ]
+    },
+    {
+      "id": "project:retail:file:shop:flows/products.json",
+      "kind": "SourceFile",
+      "name": "flows/products.json",
+      "properties": {},
+      "evidence": [
+        {
+          "repository": "shop",
+          "path": "flows/products.json",
+          "line_start": 1,
+          "line_end": 1,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "93a424c0d7165e1747ebf54022cc40d8b5f44495e9918bcaebf40dd39840c1b5",
+          "method": "source"
+        }
+      ]
+    },
+    {
+      "id": "project:retail:file:shop:flows/stock.json",
+      "kind": "SourceFile",
+      "name": "flows/stock.json",
+      "properties": {},
+      "evidence": [
+        {
+          "repository": "shop",
+          "path": "flows/stock.json",
+          "line_start": 1,
+          "line_end": 1,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "e69955f8bcfc70849594d7f7e95fa55b4a772d7952755cd674e85fda3d2f8cae",
+          "method": "source"
+        }
+      ]
+    },
+    {
+      "id": "project:retail:java:shop:api/StockController.java:shop.StockController",
+      "kind": "JavaClass",
+      "name": "StockController",
+      "properties": {
+        "qualified_name": "shop.StockController"
+      },
+      "evidence": [
+        {
+          "repository": "shop",
+          "path": "api/StockController.java",
+          "line_start": 4,
+          "line_end": 4,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "6118d90828693a36b18bfeb0eed25950a592a3105e72670fb762c97d28f17280",
+          "method": "java_type"
+        }
+      ]
+    },
+    {
+      "id": "project:retail:java:shop:api/StockRepository.java:shop.StockRepository",
+      "kind": "JavaClass",
+      "name": "StockRepository",
+      "properties": {
+        "qualified_name": "shop.StockRepository"
+      },
+      "evidence": [
+        {
+          "repository": "shop",
+          "path": "api/StockRepository.java",
+          "line_start": 2,
+          "line_end": 2,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "90c51c2064e61141e192bdf1025f2b4630b39239ed6c41148023e5a94979801a",
+          "method": "java_type"
+        }
+      ]
+    },
+    {
+      "id": "project:retail:java_method:shop:api/StockController.java:shop.StockController:list:",
+      "kind": "JavaMethod",
+      "name": "list",
+      "properties": {
+        "owner": "shop.StockController",
+        "signature": ""
+      },
+      "evidence": [
+        {
+          "repository": "shop",
+          "path": "api/StockController.java",
+          "line_start": 7,
+          "line_end": 7,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "6118d90828693a36b18bfeb0eed25950a592a3105e72670fb762c97d28f17280",
+          "method": "java_method"
+        }
+      ]
+    },
+    {
+      "id": "project:retail:java_method:shop:api/StockRepository.java:shop.StockRepository:find:",
+      "kind": "JavaMethod",
+      "name": "find",
+      "properties": {
+        "owner": "shop.StockRepository",
+        "signature": ""
+      },
+      "evidence": [
+        {
+          "repository": "shop",
+          "path": "api/StockRepository.java",
+          "line_start": 4,
+          "line_end": 4,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "90c51c2064e61141e192bdf1025f2b4630b39239ed6c41148023e5a94979801a",
+          "method": "java_method"
+        }
+      ]
+    },
+    {
+      "id": "project:retail:linkedservice:shop:shop_connection",
+      "kind": "LinkedService",
+      "name": "shop_connection",
+      "properties": {
+        "connection_id": "catalog"
+      },
+      "evidence": [
+        {
+          "repository": "shop",
+          "path": "flows/connection.json",
+          "line_start": 1,
+          "line_end": 9,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "e978a22fe2f7908a0bd9b4ad58950d647ebe1375dde3acb6f928a5546b7db7f3",
+          "method": "adf_artifact"
+        }
+      ]
+    },
+    {
+      "id": "project:retail:pipeline:shop:refresh_stock",
+      "kind": "Pipeline",
+      "name": "refresh_stock",
+      "properties": {},
+      "evidence": [
+        {
+          "repository": "shop",
+          "path": "flows/copy.json",
+          "line_start": 1,
+          "line_end": 21,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "71c4c651ec9ebfa36baa8e081f28b7b37db0d4576014125d7bb94c7925ccf7e3",
+          "method": "adf_artifact"
+        }
+      ]
+    },
+    {
+      "id": "project:retail:python:shop:analytics/inspect_stock.py",
+      "kind": "PythonModule",
+      "name": "analytics.inspect_stock",
+      "properties": {
+        "module": "analytics.inspect_stock"
+      },
+      "evidence": [
+        {
+          "repository": "shop",
+          "path": "analytics/inspect_stock.py",
+          "line_start": 1,
+          "line_end": 2,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "3554d45759709c24633eb64f70c65ffa0c25e493f31978573343957b696780ae",
+          "method": "python_ast"
+        }
+      ]
+    },
+    {
+      "id": "project:retail:pythonfunction:shop:analytics/inspect_stock.py:None:inspect:1",
+      "kind": "PythonFunction",
+      "name": "inspect",
+      "properties": {
+        "module": "analytics.inspect_stock"
+      },
+      "evidence": [
+        {
+          "repository": "shop",
+          "path": "analytics/inspect_stock.py",
+          "line_start": 1,
+          "line_end": 2,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "3554d45759709c24633eb64f70c65ffa0c25e493f31978573343957b696780ae",
+          "method": "python_ast"
+        }
+      ]
+    },
+    {
+      "id": "project:retail:repo:shop",
+      "kind": "Repository",
+      "name": "shop",
+      "properties": {},
+      "evidence": []
+    },
+    {
+      "id": "project:retail:schema:catalog:retail_catalog",
+      "kind": "Schema",
+      "name": "retail_catalog",
+      "properties": {
+        "connection_id": "catalog"
+      },
+      "evidence": [
+        {
+          "repository": "shop",
+          "path": "db/catalog.sql",
+          "line_start": 1,
+          "line_end": 1,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "514bb1a1bb5604a318f20b87d1093291309a8603c855d6b5549122f108a066cc",
+          "method": "sql_declaration"
+        },
+        {
+          "repository": "shop",
+          "path": "db/catalog.sql",
+          "line_start": 2,
+          "line_end": 2,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "514bb1a1bb5604a318f20b87d1093291309a8603c855d6b5549122f108a066cc",
+          "method": "sql_declaration"
+        },
+        {
+          "repository": "shop",
+          "path": "db/catalog.sql",
+          "line_start": 3,
+          "line_end": 3,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "514bb1a1bb5604a318f20b87d1093291309a8603c855d6b5549122f108a066cc",
+          "method": "sql_declaration"
+        }
+      ]
+    },
+    {
+      "id": "project:retail:table:catalog:retail_catalog:products",
+      "kind": "Table",
+      "name": "products",
+      "properties": {
+        "connection_id": "catalog",
+        "engine": "mysql",
+        "database": "retail_catalog",
+        "schema": "retail_catalog"
+      },
+      "evidence": [
+        {
+          "repository": "shop",
+          "path": "db/catalog.sql",
+          "line_start": 1,
+          "line_end": 1,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "514bb1a1bb5604a318f20b87d1093291309a8603c855d6b5549122f108a066cc",
+          "method": "sql_declaration"
+        }
+      ]
+    },
+    {
+      "id": "project:retail:table:catalog:retail_catalog:products:column:price_cents",
+      "kind": "Column",
+      "name": "price_cents",
+      "properties": {
+        "sql_type": "BIGINT",
+        "table_id": "project:retail:table:catalog:retail_catalog:products"
+      },
+      "evidence": [
+        {
+          "repository": "shop",
+          "path": "db/catalog.sql",
+          "line_start": 1,
+          "line_end": 1,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "514bb1a1bb5604a318f20b87d1093291309a8603c855d6b5549122f108a066cc",
+          "method": "sql_column_declaration"
+        }
+      ]
+    },
+    {
+      "id": "project:retail:table:catalog:retail_catalog:products:column:product_id",
+      "kind": "Column",
+      "name": "product_id",
+      "properties": {
+        "sql_type": "BIGINT",
+        "table_id": "project:retail:table:catalog:retail_catalog:products"
+      },
+      "evidence": [
+        {
+          "repository": "shop",
+          "path": "db/catalog.sql",
+          "line_start": 1,
+          "line_end": 1,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "514bb1a1bb5604a318f20b87d1093291309a8603c855d6b5549122f108a066cc",
+          "method": "sql_column_declaration"
+        }
+      ]
+    },
+    {
+      "id": "project:retail:table:catalog:retail_catalog:stock",
+      "kind": "Table",
+      "name": "stock",
+      "properties": {
+        "connection_id": "catalog",
+        "engine": "mysql",
+        "database": "retail_catalog",
+        "schema": "retail_catalog"
+      },
+      "evidence": [
+        {
+          "repository": "shop",
+          "path": "db/catalog.sql",
+          "line_start": 2,
+          "line_end": 2,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "514bb1a1bb5604a318f20b87d1093291309a8603c855d6b5549122f108a066cc",
+          "method": "sql_declaration"
+        }
+      ]
+    },
+    {
+      "id": "project:retail:table:catalog:retail_catalog:stock:column:product_id",
+      "kind": "Column",
+      "name": "product_id",
+      "properties": {
+        "sql_type": "BIGINT",
+        "table_id": "project:retail:table:catalog:retail_catalog:stock"
+      },
+      "evidence": [
+        {
+          "repository": "shop",
+          "path": "db/catalog.sql",
+          "line_start": 2,
+          "line_end": 2,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "514bb1a1bb5604a318f20b87d1093291309a8603c855d6b5549122f108a066cc",
+          "method": "sql_column_declaration"
+        }
+      ]
+    },
+    {
+      "id": "project:retail:table:catalog:retail_catalog:stock:column:units",
+      "kind": "Column",
+      "name": "units",
+      "properties": {
+        "sql_type": "INT",
+        "table_id": "project:retail:table:catalog:retail_catalog:stock"
+      },
+      "evidence": [
+        {
+          "repository": "shop",
+          "path": "db/catalog.sql",
+          "line_start": 2,
+          "line_end": 2,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "514bb1a1bb5604a318f20b87d1093291309a8603c855d6b5549122f108a066cc",
+          "method": "sql_column_declaration"
+        }
+      ]
+    },
+    {
+      "id": "project:retail:view:catalog:retail_catalog:stock_report",
+      "kind": "View",
+      "name": "stock_report",
+      "properties": {
+        "connection_id": "catalog",
+        "engine": "mysql",
+        "database": "retail_catalog",
+        "schema": "retail_catalog"
+      },
+      "evidence": [
+        {
+          "repository": "shop",
+          "path": "db/catalog.sql",
+          "line_start": 3,
+          "line_end": 3,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "514bb1a1bb5604a318f20b87d1093291309a8603c855d6b5549122f108a066cc",
+          "method": "sql_declaration"
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "id": "edge:1093184e1528ead724bf0a1789545ec4cc99f18371305d1190bfb41fec8bea35",
+      "source": "project:retail:table:catalog:retail_catalog:products",
+      "relation": "CONTAINS",
+      "target": "project:retail:table:catalog:retail_catalog:products:column:product_id",
+      "confidence": "DECLARED",
+      "evidence": [
+        {
+          "repository": "shop",
+          "path": "db/catalog.sql",
+          "line_start": 1,
+          "line_end": 1,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "514bb1a1bb5604a318f20b87d1093291309a8603c855d6b5549122f108a066cc",
+          "method": "sql_column_declaration"
+        }
+      ]
+    },
+    {
+      "id": "edge:10c2b8fa6a9bd2f02c5a4e859892a321922776a0ac830f720e65cd4ebc617eee",
+      "source": "project:retail:java:shop:api/StockRepository.java:shop.StockRepository",
+      "relation": "CONTAINS",
+      "target": "project:retail:java_method:shop:api/StockRepository.java:shop.StockRepository:find:",
+      "confidence": "DECLARED",
+      "evidence": [
+        {
+          "repository": "shop",
+          "path": "api/StockRepository.java",
+          "line_start": 4,
+          "line_end": 4,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "90c51c2064e61141e192bdf1025f2b4630b39239ed6c41148023e5a94979801a",
+          "method": "java_method"
+        }
+      ]
+    },
+    {
+      "id": "edge:132acd43664925fdaeaa8c21507c9f41119bfd4cda35e5a79af15b04fedd5a80",
+      "source": "project:retail:repo:shop",
+      "relation": "CONTAINS",
+      "target": "project:retail:file:shop:api/StockController.java",
+      "confidence": "DECLARED",
+      "evidence": [
+        {
+          "repository": "shop",
+          "path": "api/StockController.java",
+          "line_start": 1,
+          "line_end": 1,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "6118d90828693a36b18bfeb0eed25950a592a3105e72670fb762c97d28f17280",
+          "method": "source"
+        }
+      ]
+    },
+    {
+      "id": "edge:14841361425b8b69c12d6cc295bc1d08ba9e3e40aeaca31edd6829be6f2aec72",
+      "source": "project:retail:file:shop:flows/connection.json",
+      "relation": "CONTAINS",
+      "target": "project:retail:linkedservice:shop:shop_connection",
+      "confidence": "DECLARED",
+      "evidence": [
+        {
+          "repository": "shop",
+          "path": "flows/connection.json",
+          "line_start": 1,
+          "line_end": 9,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "e978a22fe2f7908a0bd9b4ad58950d647ebe1375dde3acb6f928a5546b7db7f3",
+          "method": "adf_artifact"
+        }
+      ]
+    },
+    {
+      "id": "edge:192a44dabe5f39c472a1690583414f3f42780b429b1f4be014c5888420a63633",
+      "source": "project:retail:activity:shop:refresh_stock:copy",
+      "relation": "WRITES_TO",
+      "target": "project:retail:dataset:shop:stock_dataset",
+      "confidence": "DECLARED",
+      "evidence": [
+        {
+          "repository": "shop",
+          "path": "flows/copy.json",
+          "line_start": 1,
+          "line_end": 21,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "71c4c651ec9ebfa36baa8e081f28b7b37db0d4576014125d7bb94c7925ccf7e3",
+          "method": "adf_activity"
+        }
+      ]
+    },
+    {
+      "id": "edge:201b82990c5c00899f6ad63679c5f501fea3022158bc61f8d316050cbedc70f4",
+      "source": "project:retail:file:shop:api/StockController.java",
+      "relation": "CONTAINS",
+      "target": "project:retail:java:shop:api/StockController.java:shop.StockController",
+      "confidence": "DECLARED",
+      "evidence": [
+        {
+          "repository": "shop",
+          "path": "api/StockController.java",
+          "line_start": 4,
+          "line_end": 4,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "6118d90828693a36b18bfeb0eed25950a592a3105e72670fb762c97d28f17280",
+          "method": "java_type"
+        }
+      ]
+    },
+    {
+      "id": "edge:237dd90261c37f35110f4621ecf86a9d2a9e4ef29232cd883f750795b9094097",
+      "source": "project:retail:file:shop:api/StockRepository.java",
+      "relation": "CONTAINS",
+      "target": "project:retail:java:shop:api/StockRepository.java:shop.StockRepository",
+      "confidence": "DECLARED",
+      "evidence": [
+        {
+          "repository": "shop",
+          "path": "api/StockRepository.java",
+          "line_start": 2,
+          "line_end": 2,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "90c51c2064e61141e192bdf1025f2b4630b39239ed6c41148023e5a94979801a",
+          "method": "java_type"
+        }
+      ]
+    },
+    {
+      "id": "edge:25186ccdb40db14ea26614cb951af0ea781bd3825f9b45a53c7f152229dc2ee2",
+      "source": "project:retail:view:catalog:retail_catalog:stock_report",
+      "relation": "READS_FROM",
+      "target": "project:retail:table:catalog:retail_catalog:stock",
+      "confidence": "INFERRED",
+      "evidence": [
+        {
+          "repository": "shop",
+          "path": "db/catalog.sql",
+          "line_start": 3,
+          "line_end": 3,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "514bb1a1bb5604a318f20b87d1093291309a8603c855d6b5549122f108a066cc",
+          "method": "sql_static"
+        }
+      ]
+    },
+    {
+      "id": "edge:33606dbb61bf8410b2d3f81dd88e326e9e73ce7fbfd2ec29a5bb438eb0d00997",
+      "source": "project:retail:activity:shop:refresh_stock:copy",
+      "relation": "READS_FROM",
+      "target": "project:retail:table:catalog:retail_catalog:products",
+      "confidence": "DECLARED",
+      "evidence": [
+        {
+          "repository": "shop",
+          "path": "flows/copy.json",
+          "line_start": 1,
+          "line_end": 21,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "71c4c651ec9ebfa36baa8e081f28b7b37db0d4576014125d7bb94c7925ccf7e3",
+          "method": "adf_activity"
+        }
+      ]
+    },
+    {
+      "id": "edge:34b5da969fdb372b2291a26050fc28703e50c17daa505bd819be3e40d32739f2",
+      "source": "project:retail:schema:catalog:retail_catalog",
+      "relation": "CONTAINS",
+      "target": "project:retail:table:catalog:retail_catalog:stock",
+      "confidence": "DECLARED",
+      "evidence": [
+        {
+          "repository": "shop",
+          "path": "db/catalog.sql",
+          "line_start": 2,
+          "line_end": 2,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "514bb1a1bb5604a318f20b87d1093291309a8603c855d6b5549122f108a066cc",
+          "method": "sql_declaration"
+        }
+      ]
+    },
+    {
+      "id": "edge:39fd3078ac38e5872b1695fdf92db23394d23be749fa4442730a61c7432dc61e",
+      "source": "project:retail:dataset:shop:stock_dataset",
+      "relation": "CONNECTS_TO",
+      "target": "project:retail:table:catalog:retail_catalog:stock",
+      "confidence": "DECLARED",
+      "evidence": [
+        {
+          "repository": "shop",
+          "path": "flows/stock.json",
+          "line_start": 1,
+          "line_end": 12,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "e69955f8bcfc70849594d7f7e95fa55b4a772d7952755cd674e85fda3d2f8cae",
+          "method": "adf_artifact"
+        }
+      ]
+    },
+    {
+      "id": "edge:3d71d3c1529cd570eff7d9b57f25adcc5df8595ad6fd104ec065171dbea74bba",
+      "source": "project:retail:table:catalog:retail_catalog:stock",
+      "relation": "CONTAINS",
+      "target": "project:retail:table:catalog:retail_catalog:stock:column:units",
+      "confidence": "DECLARED",
+      "evidence": [
+        {
+          "repository": "shop",
+          "path": "db/catalog.sql",
+          "line_start": 2,
+          "line_end": 2,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "514bb1a1bb5604a318f20b87d1093291309a8603c855d6b5549122f108a066cc",
+          "method": "sql_column_declaration"
+        }
+      ]
+    },
+    {
+      "id": "edge:429bf774d7e002f484d082560bbc3a4f993606291bfec78e7bc11a90748923e3",
+      "source": "project:retail:pipeline:shop:refresh_stock",
+      "relation": "CONTAINS",
+      "target": "project:retail:activity:shop:refresh_stock:copy",
+      "confidence": "DECLARED",
+      "evidence": [
+        {
+          "repository": "shop",
+          "path": "flows/copy.json",
+          "line_start": 1,
+          "line_end": 21,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "71c4c651ec9ebfa36baa8e081f28b7b37db0d4576014125d7bb94c7925ccf7e3",
+          "method": "adf_artifact"
+        }
+      ]
+    },
+    {
+      "id": "edge:42e680f8f81eeeaecaeea4ef30fd22eea1d388e8e27f6da5300b0121b568c655",
+      "source": "project:retail:java:shop:api/StockController.java:shop.StockController",
+      "relation": "CONTAINS",
+      "target": "project:retail:java_method:shop:api/StockController.java:shop.StockController:list:",
+      "confidence": "DECLARED",
+      "evidence": [
+        {
+          "repository": "shop",
+          "path": "api/StockController.java",
+          "line_start": 7,
+          "line_end": 7,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "6118d90828693a36b18bfeb0eed25950a592a3105e72670fb762c97d28f17280",
+          "method": "java_method"
+        }
+      ]
+    },
+    {
+      "id": "edge:49e7be1dcbc588305ef6f68bfca955cd16b8269bf7cc658ef69edc069f4adadb",
+      "source": "project:retail:python:shop:analytics/inspect_stock.py",
+      "relation": "CONTAINS",
+      "target": "project:retail:pythonfunction:shop:analytics/inspect_stock.py:None:inspect:1",
+      "confidence": "DECLARED",
+      "evidence": [
+        {
+          "repository": "shop",
+          "path": "analytics/inspect_stock.py",
+          "line_start": 1,
+          "line_end": 2,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "3554d45759709c24633eb64f70c65ffa0c25e493f31978573343957b696780ae",
+          "method": "python_ast"
+        }
+      ]
+    },
+    {
+      "id": "edge:4f092682520dd5b3f2f5f889f71f722ffc524c6a6f6aa12b08571857ca5105f0",
+      "source": "project:retail:java_method:shop:api/StockRepository.java:shop.StockRepository:find:",
+      "relation": "READS_FROM",
+      "target": "project:retail:view:catalog:retail_catalog:stock_report",
+      "confidence": "INFERRED",
+      "evidence": [
+        {
+          "repository": "shop",
+          "path": "api/StockRepository.java",
+          "line_start": 4,
+          "line_end": 4,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "90c51c2064e61141e192bdf1025f2b4630b39239ed6c41148023e5a94979801a",
+          "method": "java_sql_literal"
+        }
+      ]
+    },
+    {
+      "id": "edge:4f2b9dec9149dc48bdeb24f8b417e4b2398a8dba8bd9254116b5712252725a70",
+      "source": "project:retail:repo:shop",
+      "relation": "CONTAINS",
+      "target": "project:retail:file:shop:flows/copy.json",
+      "confidence": "DECLARED",
+      "evidence": [
+        {
+          "repository": "shop",
+          "path": "flows/copy.json",
+          "line_start": 1,
+          "line_end": 1,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "71c4c651ec9ebfa36baa8e081f28b7b37db0d4576014125d7bb94c7925ccf7e3",
+          "method": "source"
+        }
+      ]
+    },
+    {
+      "id": "edge:60692f4c6c491495004eb681ebebb6f4161fb9a6e98a2e28cf8c0d3c0f518760",
+      "source": "project:retail:table:catalog:retail_catalog:stock",
+      "relation": "CONTAINS",
+      "target": "project:retail:table:catalog:retail_catalog:stock:column:product_id",
+      "confidence": "DECLARED",
+      "evidence": [
+        {
+          "repository": "shop",
+          "path": "db/catalog.sql",
+          "line_start": 2,
+          "line_end": 2,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "514bb1a1bb5604a318f20b87d1093291309a8603c855d6b5549122f108a066cc",
+          "method": "sql_column_declaration"
+        }
+      ]
+    },
+    {
+      "id": "edge:680b559487d83e712a8401f7d0b401cb407f2036c56da686ce5ed304ab05006d",
+      "source": "project:retail:activity:shop:refresh_stock:copy",
+      "relation": "WRITES_TO",
+      "target": "project:retail:table:catalog:retail_catalog:stock",
+      "confidence": "DECLARED",
+      "evidence": [
+        {
+          "repository": "shop",
+          "path": "flows/copy.json",
+          "line_start": 1,
+          "line_end": 21,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "71c4c651ec9ebfa36baa8e081f28b7b37db0d4576014125d7bb94c7925ccf7e3",
+          "method": "adf_activity"
+        }
+      ]
+    },
+    {
+      "id": "edge:6ad856bfddcd505eaf6daf0ab464513f63e5b1df202bc2b2e50f8bf39352705e",
+      "source": "project:retail:schema:catalog:retail_catalog",
+      "relation": "CONTAINS",
+      "target": "project:retail:view:catalog:retail_catalog:stock_report",
+      "confidence": "DECLARED",
+      "evidence": [
+        {
+          "repository": "shop",
+          "path": "db/catalog.sql",
+          "line_start": 3,
+          "line_end": 3,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "514bb1a1bb5604a318f20b87d1093291309a8603c855d6b5549122f108a066cc",
+          "method": "sql_declaration"
+        }
+      ]
+    },
+    {
+      "id": "edge:6c3736556e5a2f316d835409e087204e2e3a47cfc022d750e4b4f777b1d2c21f",
+      "source": "project:retail:dataset:shop:stock_dataset",
+      "relation": "USES",
+      "target": "project:retail:linkedservice:shop:shop_connection",
+      "confidence": "DECLARED",
+      "evidence": [
+        {
+          "repository": "shop",
+          "path": "flows/stock.json",
+          "line_start": 1,
+          "line_end": 12,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "e69955f8bcfc70849594d7f7e95fa55b4a772d7952755cd674e85fda3d2f8cae",
+          "method": "adf_artifact"
+        }
+      ]
+    },
+    {
+      "id": "edge:6da9053bc3f3d011becc51f2a0c774e5b6c9be40ecfa62f2dafd5e5867b63b6d",
+      "source": "project:retail:repo:shop",
+      "relation": "CONTAINS",
+      "target": "project:retail:file:shop:db/catalog.sql",
+      "confidence": "DECLARED",
+      "evidence": [
+        {
+          "repository": "shop",
+          "path": "db/catalog.sql",
+          "line_start": 1,
+          "line_end": 1,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "514bb1a1bb5604a318f20b87d1093291309a8603c855d6b5549122f108a066cc",
+          "method": "source"
+        }
+      ]
+    },
+    {
+      "id": "edge:70a1420d53ef08888fa73dfc67eb533e6aed18c4d78bf83c4f7080517323f15c",
+      "source": "project:retail:pythonfunction:shop:analytics/inspect_stock.py:None:inspect:1",
+      "relation": "READS_FROM",
+      "target": "project:retail:view:catalog:retail_catalog:stock_report",
+      "confidence": "INFERRED",
+      "evidence": [
+        {
+          "repository": "shop",
+          "path": "analytics/inspect_stock.py",
+          "line_start": 2,
+          "line_end": 2,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "3554d45759709c24633eb64f70c65ffa0c25e493f31978573343957b696780ae",
+          "method": "python_sql_literal"
+        }
+      ]
+    },
+    {
+      "id": "edge:7ecaf4423e1de35423c56878f76e9aeba97cfc129326018a0f6386626fbcc610",
+      "source": "project:retail:file:shop:db/catalog.sql",
+      "relation": "CONTAINS",
+      "target": "project:retail:table:catalog:retail_catalog:stock",
+      "confidence": "DECLARED",
+      "evidence": [
+        {
+          "repository": "shop",
+          "path": "db/catalog.sql",
+          "line_start": 2,
+          "line_end": 2,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "514bb1a1bb5604a318f20b87d1093291309a8603c855d6b5549122f108a066cc",
+          "method": "sql_declaration"
+        }
+      ]
+    },
+    {
+      "id": "edge:807c604f2a03d23c2c5e8b3ab5d65abeee17dc4ac35ae635d09433d8ad4360c8",
+      "source": "project:retail:table:catalog:retail_catalog:stock",
+      "relation": "REFERENCES",
+      "target": "project:retail:table:catalog:retail_catalog:products",
+      "confidence": "DECLARED",
+      "evidence": [
+        {
+          "repository": "shop",
+          "path": "db/catalog.sql",
+          "line_start": 2,
+          "line_end": 2,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "514bb1a1bb5604a318f20b87d1093291309a8603c855d6b5549122f108a066cc",
+          "method": "sql_static"
+        }
+      ]
+    },
+    {
+      "id": "edge:83fc67b0c9fbf7e016a0f8e7b921582eb627936e2b1484c9d5249b5f19de2068",
+      "source": "project:retail:dataset:shop:product_dataset",
+      "relation": "CONNECTS_TO",
+      "target": "project:retail:table:catalog:retail_catalog:products",
+      "confidence": "DECLARED",
+      "evidence": [
+        {
+          "repository": "shop",
+          "path": "flows/products.json",
+          "line_start": 1,
+          "line_end": 12,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "93a424c0d7165e1747ebf54022cc40d8b5f44495e9918bcaebf40dd39840c1b5",
+          "method": "adf_artifact"
+        }
+      ]
+    },
+    {
+      "id": "edge:86bf651a35e4d0b4b2cae6b042fac125a12b2728e6f36965365c298f3cd80c5a",
+      "source": "project:retail:file:shop:db/catalog.sql",
+      "relation": "CONTAINS",
+      "target": "project:retail:view:catalog:retail_catalog:stock_report",
+      "confidence": "DECLARED",
+      "evidence": [
+        {
+          "repository": "shop",
+          "path": "db/catalog.sql",
+          "line_start": 3,
+          "line_end": 3,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "514bb1a1bb5604a318f20b87d1093291309a8603c855d6b5549122f108a066cc",
+          "method": "sql_declaration"
+        }
+      ]
+    },
+    {
+      "id": "edge:888b32c1ab3a059f38358583ea16fc2ad79705fe6b949ebfd3b7f03ed09a8435",
+      "source": "project:retail:repo:shop",
+      "relation": "CONTAINS",
+      "target": "project:retail:file:shop:api/StockRepository.java",
+      "confidence": "DECLARED",
+      "evidence": [
+        {
+          "repository": "shop",
+          "path": "api/StockRepository.java",
+          "line_start": 1,
+          "line_end": 1,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "90c51c2064e61141e192bdf1025f2b4630b39239ed6c41148023e5a94979801a",
+          "method": "source"
+        }
+      ]
+    },
+    {
+      "id": "edge:8cb4c001995103ce8ce610ab86b522afbf22f08dedab20b28cd4ebb708e23060",
+      "source": "project:retail:view:catalog:retail_catalog:stock_report",
+      "relation": "READS_FROM",
+      "target": "project:retail:table:catalog:retail_catalog:products",
+      "confidence": "INFERRED",
+      "evidence": [
+        {
+          "repository": "shop",
+          "path": "db/catalog.sql",
+          "line_start": 3,
+          "line_end": 3,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "514bb1a1bb5604a318f20b87d1093291309a8603c855d6b5549122f108a066cc",
+          "method": "sql_static"
+        }
+      ]
+    },
+    {
+      "id": "edge:8fd2142784fe22ae9f1ad88fcd26779cdcd22c36c2ac89ae015d5fc026c5b8db",
+      "source": "project:retail:repo:shop",
+      "relation": "CONTAINS",
+      "target": "project:retail:file:shop:flows/stock.json",
+      "confidence": "DECLARED",
+      "evidence": [
+        {
+          "repository": "shop",
+          "path": "flows/stock.json",
+          "line_start": 1,
+          "line_end": 1,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "e69955f8bcfc70849594d7f7e95fa55b4a772d7952755cd674e85fda3d2f8cae",
+          "method": "source"
+        }
+      ]
+    },
+    {
+      "id": "edge:91f7f14dc67d9497b208860d5c76eeb2c02b4fd683c129385a5b72deb62463db",
+      "source": "project:retail:java:shop:api/StockController.java:shop.StockController",
+      "relation": "USES",
+      "target": "project:retail:java:shop:api/StockRepository.java:shop.StockRepository",
+      "confidence": "INFERRED",
+      "evidence": [
+        {
+          "repository": "shop",
+          "path": "api/StockController.java",
+          "line_start": 1,
+          "line_end": 1,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "6118d90828693a36b18bfeb0eed25950a592a3105e72670fb762c97d28f17280",
+          "method": "java_field"
+        }
+      ]
+    },
+    {
+      "id": "edge:97cf30fc176cb28eb5a712601cbf9f1da3d94884a64ad75a821b67d5f996a262",
+      "source": "project:retail:repo:shop",
+      "relation": "CONTAINS",
+      "target": "project:retail:file:shop:flows/products.json",
+      "confidence": "DECLARED",
+      "evidence": [
+        {
+          "repository": "shop",
+          "path": "flows/products.json",
+          "line_start": 1,
+          "line_end": 1,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "93a424c0d7165e1747ebf54022cc40d8b5f44495e9918bcaebf40dd39840c1b5",
+          "method": "source"
+        }
+      ]
+    },
+    {
+      "id": "edge:a6b61511b500b2e23110aa4689d71bf12dec8092a5d115cabe059623cac290b2",
+      "source": "project:retail:schema:catalog:retail_catalog",
+      "relation": "CONTAINS",
+      "target": "project:retail:table:catalog:retail_catalog:products",
+      "confidence": "DECLARED",
+      "evidence": [
+        {
+          "repository": "shop",
+          "path": "db/catalog.sql",
+          "line_start": 1,
+          "line_end": 1,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "514bb1a1bb5604a318f20b87d1093291309a8603c855d6b5549122f108a066cc",
+          "method": "sql_declaration"
+        }
+      ]
+    },
+    {
+      "id": "edge:b00f60827e9976bb5081c26752052ba24449185a66fbd4fcc63b3e8184e5eb18",
+      "source": "project:retail:activity:shop:refresh_stock:copy",
+      "relation": "READS_FROM",
+      "target": "project:retail:dataset:shop:product_dataset",
+      "confidence": "DECLARED",
+      "evidence": [
+        {
+          "repository": "shop",
+          "path": "flows/copy.json",
+          "line_start": 1,
+          "line_end": 21,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "71c4c651ec9ebfa36baa8e081f28b7b37db0d4576014125d7bb94c7925ccf7e3",
+          "method": "adf_activity"
+        }
+      ]
+    },
+    {
+      "id": "edge:bd1f264bc96af835aa375d1c4a404dbed82b62e29fa013ed06c4aa4f8f1817cd",
+      "source": "project:retail:file:shop:db/catalog.sql",
+      "relation": "CONTAINS",
+      "target": "project:retail:table:catalog:retail_catalog:products",
+      "confidence": "DECLARED",
+      "evidence": [
+        {
+          "repository": "shop",
+          "path": "db/catalog.sql",
+          "line_start": 1,
+          "line_end": 1,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "514bb1a1bb5604a318f20b87d1093291309a8603c855d6b5549122f108a066cc",
+          "method": "sql_declaration"
+        }
+      ]
+    },
+    {
+      "id": "edge:bde5da42eb646716a94e664eecc7a5162dd64cf1eadf0c1a9eec5ace3fb215c7",
+      "source": "project:retail:file:shop:analytics/inspect_stock.py",
+      "relation": "CONTAINS",
+      "target": "project:retail:python:shop:analytics/inspect_stock.py",
+      "confidence": "DECLARED",
+      "evidence": [
+        {
+          "repository": "shop",
+          "path": "analytics/inspect_stock.py",
+          "line_start": 1,
+          "line_end": 1,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "3554d45759709c24633eb64f70c65ffa0c25e493f31978573343957b696780ae",
+          "method": "source"
+        }
+      ]
+    },
+    {
+      "id": "edge:c162373f27687113069ce24baab322411cef9b86e00c4c8156baa7dd1862615c",
+      "source": "project:retail:table:catalog:retail_catalog:products",
+      "relation": "CONTAINS",
+      "target": "project:retail:table:catalog:retail_catalog:products:column:price_cents",
+      "confidence": "DECLARED",
+      "evidence": [
+        {
+          "repository": "shop",
+          "path": "db/catalog.sql",
+          "line_start": 1,
+          "line_end": 1,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "514bb1a1bb5604a318f20b87d1093291309a8603c855d6b5549122f108a066cc",
+          "method": "sql_column_declaration"
+        }
+      ]
+    },
+    {
+      "id": "edge:c44852b6c5ff60364bccf8b9977c63b57b69b464fb4370d93f3445290bd6cba8",
+      "source": "project:retail:file:shop:flows/stock.json",
+      "relation": "CONTAINS",
+      "target": "project:retail:dataset:shop:stock_dataset",
+      "confidence": "DECLARED",
+      "evidence": [
+        {
+          "repository": "shop",
+          "path": "flows/stock.json",
+          "line_start": 1,
+          "line_end": 12,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "e69955f8bcfc70849594d7f7e95fa55b4a772d7952755cd674e85fda3d2f8cae",
+          "method": "adf_artifact"
+        }
+      ]
+    },
+    {
+      "id": "edge:caa48c248cf09fa5649a5471f6f6341ef23c281fa4808ad8f93d81644371592e",
+      "source": "project:retail:database:catalog",
+      "relation": "CONTAINS",
+      "target": "project:retail:schema:catalog:retail_catalog",
+      "confidence": "DECLARED",
+      "evidence": [
+        {
+          "repository": "shop",
+          "path": "db/catalog.sql",
+          "line_start": 1,
+          "line_end": 1,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "514bb1a1bb5604a318f20b87d1093291309a8603c855d6b5549122f108a066cc",
+          "method": "sql_declaration"
+        },
+        {
+          "repository": "shop",
+          "path": "db/catalog.sql",
+          "line_start": 2,
+          "line_end": 2,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "514bb1a1bb5604a318f20b87d1093291309a8603c855d6b5549122f108a066cc",
+          "method": "sql_declaration"
+        },
+        {
+          "repository": "shop",
+          "path": "db/catalog.sql",
+          "line_start": 3,
+          "line_end": 3,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "514bb1a1bb5604a318f20b87d1093291309a8603c855d6b5549122f108a066cc",
+          "method": "sql_declaration"
+        }
+      ]
+    },
+    {
+      "id": "edge:d085d7f4bd142d7ff84101d15497a0211b551667462ef915eb8e33b768116c2c",
+      "source": "project:retail:java:shop:api/StockController.java:shop.StockController",
+      "relation": "EXPOSES",
+      "target": "project:retail:api:shop:GET:/inventory/stock:api/StockController.java:shop.StockController:list:",
+      "confidence": "DECLARED",
+      "evidence": [
+        {
+          "repository": "shop",
+          "path": "api/StockController.java",
+          "line_start": 7,
+          "line_end": 7,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "6118d90828693a36b18bfeb0eed25950a592a3105e72670fb762c97d28f17280",
+          "method": "spring_mapping"
+        }
+      ]
+    },
+    {
+      "id": "edge:d14feda06fc6511659e2ca037c23e009347b0d8e7220b07795b4e56c7808372b",
+      "source": "project:retail:dataset:shop:product_dataset",
+      "relation": "USES",
+      "target": "project:retail:linkedservice:shop:shop_connection",
+      "confidence": "DECLARED",
+      "evidence": [
+        {
+          "repository": "shop",
+          "path": "flows/products.json",
+          "line_start": 1,
+          "line_end": 12,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "93a424c0d7165e1747ebf54022cc40d8b5f44495e9918bcaebf40dd39840c1b5",
+          "method": "adf_artifact"
+        }
+      ]
+    },
+    {
+      "id": "edge:d7d5444308d904f894c25109dd10c810903cac212fe7dc76aebc52c4e7baf695",
+      "source": "project:retail:api:shop:GET:/inventory/stock:api/StockController.java:shop.StockController:list:",
+      "relation": "CALLS",
+      "target": "project:retail:java_method:shop:api/StockController.java:shop.StockController:list:",
+      "confidence": "DECLARED",
+      "evidence": [
+        {
+          "repository": "shop",
+          "path": "api/StockController.java",
+          "line_start": 7,
+          "line_end": 7,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "6118d90828693a36b18bfeb0eed25950a592a3105e72670fb762c97d28f17280",
+          "method": "spring_mapping"
+        }
+      ]
+    },
+    {
+      "id": "edge:dfa780a8dacdd353115b7a0da9b84c1b74fd56f33ed5fb745722cdb540418b0c",
+      "source": "project:retail:linkedservice:shop:shop_connection",
+      "relation": "CONNECTS_TO",
+      "target": "project:retail:database:catalog",
+      "confidence": "DECLARED",
+      "evidence": [
+        {
+          "repository": "shop",
+          "path": "flows/connection.json",
+          "line_start": 1,
+          "line_end": 9,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "e978a22fe2f7908a0bd9b4ad58950d647ebe1375dde3acb6f928a5546b7db7f3",
+          "method": "adf_artifact"
+        }
+      ]
+    },
+    {
+      "id": "edge:e0f848e2884217b9d45de8b2c6c2f319aed52869f42b62d2a0bd7e3a286d3f9d",
+      "source": "project:retail:java_method:shop:api/StockController.java:shop.StockController:list:",
+      "relation": "CALLS",
+      "target": "project:retail:java_method:shop:api/StockRepository.java:shop.StockRepository:find:",
+      "confidence": "INFERRED",
+      "evidence": [
+        {
+          "repository": "shop",
+          "path": "api/StockController.java",
+          "line_start": 7,
+          "line_end": 7,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "6118d90828693a36b18bfeb0eed25950a592a3105e72670fb762c97d28f17280",
+          "method": "java_field_call"
+        }
+      ]
+    },
+    {
+      "id": "edge:e22f216cadff9b1d3fe3bb720ad49f24d5cf4749bd5373b2ba17ff99e936dee1",
+      "source": "project:retail:repo:shop",
+      "relation": "CONTAINS",
+      "target": "project:retail:file:shop:flows/connection.json",
+      "confidence": "DECLARED",
+      "evidence": [
+        {
+          "repository": "shop",
+          "path": "flows/connection.json",
+          "line_start": 1,
+          "line_end": 1,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "e978a22fe2f7908a0bd9b4ad58950d647ebe1375dde3acb6f928a5546b7db7f3",
+          "method": "source"
+        }
+      ]
+    },
+    {
+      "id": "edge:e3083f799cf3dfe92ab738c2949149e9dd8f6b0cc56ba902e4c11040ac4aa466",
+      "source": "project:retail:pipeline:shop:refresh_stock",
+      "relation": "WRITES_TO",
+      "target": "project:retail:table:catalog:retail_catalog:stock",
+      "confidence": "DECLARED",
+      "evidence": [
+        {
+          "repository": "shop",
+          "path": "flows/copy.json",
+          "line_start": 1,
+          "line_end": 21,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "71c4c651ec9ebfa36baa8e081f28b7b37db0d4576014125d7bb94c7925ccf7e3",
+          "method": "adf_activity"
+        }
+      ]
+    },
+    {
+      "id": "edge:eb7598f2e6d8182c6e67cd1338937433eccbb816f9a0f2b4991dec76de14c288",
+      "source": "project:retail:repo:shop",
+      "relation": "CONTAINS",
+      "target": "project:retail:file:shop:analytics/inspect_stock.py",
+      "confidence": "DECLARED",
+      "evidence": [
+        {
+          "repository": "shop",
+          "path": "analytics/inspect_stock.py",
+          "line_start": 1,
+          "line_end": 1,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "3554d45759709c24633eb64f70c65ffa0c25e493f31978573343957b696780ae",
+          "method": "source"
+        }
+      ]
+    },
+    {
+      "id": "edge:f081bfcf470ed5a852dfc36d4fa85f7cd4747a55e1f772786cf1d39331afdc7f",
+      "source": "project:retail:pipeline:shop:refresh_stock",
+      "relation": "READS_FROM",
+      "target": "project:retail:table:catalog:retail_catalog:products",
+      "confidence": "DECLARED",
+      "evidence": [
+        {
+          "repository": "shop",
+          "path": "flows/copy.json",
+          "line_start": 1,
+          "line_end": 21,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "71c4c651ec9ebfa36baa8e081f28b7b37db0d4576014125d7bb94c7925ccf7e3",
+          "method": "adf_activity"
+        }
+      ]
+    },
+    {
+      "id": "edge:f782dd9f83d7bae0f36b0eb30cfd269e8c4abd84a48386703223203f8dc33823",
+      "source": "project:retail:file:shop:flows/copy.json",
+      "relation": "CONTAINS",
+      "target": "project:retail:pipeline:shop:refresh_stock",
+      "confidence": "DECLARED",
+      "evidence": [
+        {
+          "repository": "shop",
+          "path": "flows/copy.json",
+          "line_start": 1,
+          "line_end": 21,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "71c4c651ec9ebfa36baa8e081f28b7b37db0d4576014125d7bb94c7925ccf7e3",
+          "method": "adf_artifact"
+        }
+      ]
+    },
+    {
+      "id": "edge:fb8db9122c8ecd8aefc3ddcb99209087b84b3ed5dc1f64e28f7bf5b9700503e7",
+      "source": "project:retail:file:shop:flows/products.json",
+      "relation": "CONTAINS",
+      "target": "project:retail:dataset:shop:product_dataset",
+      "confidence": "DECLARED",
+      "evidence": [
+        {
+          "repository": "shop",
+          "path": "flows/products.json",
+          "line_start": 1,
+          "line_end": 12,
+          "cell": null,
+          "git_head": null,
+          "file_sha256": "93a424c0d7165e1747ebf54022cc40d8b5f44495e9918bcaebf40dd39840c1b5",
+          "method": "adf_artifact"
+        }
+      ]
+    }
+  ],
+  "unresolved": [],
+  "source_manifest": {
+    "shop/analytics/inspect_stock.py": "3554d45759709c24633eb64f70c65ffa0c25e493f31978573343957b696780ae",
+    "shop/api/StockController.java": "6118d90828693a36b18bfeb0eed25950a592a3105e72670fb762c97d28f17280",
+    "shop/api/StockRepository.java": "90c51c2064e61141e192bdf1025f2b4630b39239ed6c41148023e5a94979801a",
+    "shop/db/catalog.sql": "514bb1a1bb5604a318f20b87d1093291309a8603c855d6b5549122f108a066cc",
+    "shop/flows/connection.json": "e978a22fe2f7908a0bd9b4ad58950d647ebe1375dde3acb6f928a5546b7db7f3",
+    "shop/flows/copy.json": "71c4c651ec9ebfa36baa8e081f28b7b37db0d4576014125d7bb94c7925ccf7e3",
+    "shop/flows/products.json": "93a424c0d7165e1747ebf54022cc40d8b5f44495e9918bcaebf40dd39840c1b5",
+    "shop/flows/stock.json": "e69955f8bcfc70849594d7f7e95fa55b4a772d7952755cd674e85fda3d2f8cae"
+  },
+  "repository_heads": {
+    "shop": null
+  },
+  "coverage": {
+    "files_by_adapter": {
+      "PythonAdapter": 1,
+      "JavaAdapter": 2,
+      "SQLAdapter": 1,
+      "ADFAdapter": 4
+    },
+    "issue_counts": {},
+    "snapshot": "full_rebuild"
+  }
+}

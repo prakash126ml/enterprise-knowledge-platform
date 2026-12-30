@@ -1,0 +1,17 @@
+....................s.........................                           [100%]
+45 passed, 1 skipped in 0.13s
+insurance 678 nodes 1076 relationships 8/8 paths
+banking 15 nodes 19 relationships 2/2 paths
+retail 30 nodes 50 relationships 2/2 paths
+OFFLINE SNAPSHOT ACCEPTANCE PASSED
+{
+  "project_id": "insurance",
+  "manifest_entries": 113,
+  "checked": 113,
+  "matched": 113,
+  "issues": [],
+  "passed": true,
+  "scope": "Checks previously scanned files only; rerun Phase 5 discovery for new files and complete refresh. Hashes do not prove extraction correctness."
+}
+
+Validation environment: Python 3.13.5; no Docker engine, Neo4j server or installed Neo4j driver. Driver package download failed. Offline tests include simulated transaction protocol checks, not live Cypher execution. Live test skipped. Original Phase 5 v0.2 metadata regenerated from the four archives; fixture counts and benchmark cases verified offline. No OpenAI calls. Run the documented live acceptance commands on the Mac to verify actual Neo4j execution.

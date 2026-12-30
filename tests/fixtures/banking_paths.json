@@ -1,0 +1,14 @@
+[
+  {
+    "id": "P01",
+    "start": "project:banking:table:ledger-db:public:accounts",
+    "target": "project:banking:view:ledger-db:public:balance_report",
+    "reachable": true
+  },
+  {
+    "id": "P02",
+    "start": "project:banking:view:ledger-db:public:balance_report",
+    "target": "project:banking:table:ledger-db:public:accounts",
+    "reachable": false
+  }
+]

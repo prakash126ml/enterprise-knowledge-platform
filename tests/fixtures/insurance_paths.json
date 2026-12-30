@@ -1,0 +1,50 @@
+[
+  {
+    "id": "P01",
+    "start": "project:insurance:table:source:insurance_source:customer_source",
+    "target": "project:insurance:table:core:dbo:customers",
+    "reachable": true
+  },
+  {
+    "id": "P02",
+    "start": "project:insurance:table:source:insurance_source:customer_source",
+    "target": "project:insurance:api:enterprise-java-backend:GET:/api/v1/customers/{id}:src/main/java/com/enterprise/lineage/controller/CustomerController.java:com.enterprise.lineage.controller.CustomerController:get:%40PathVariable%20long%20id",
+    "reachable": true
+  },
+  {
+    "id": "P03",
+    "start": "project:insurance:table:source:insurance_source:customer_source",
+    "target": "project:insurance:api:enterprise-java-backend:GET:/api/v1/customers/{id}/portfolio:src/main/java/com/enterprise/lineage/controller/CustomerController.java:com.enterprise.lineage.controller.CustomerController:portfolio:%40PathVariable%20long%20id%2C%40RequestParam%28defaultValue%3D%20%29%20int%20page%2C%40RequestParam%28defaultValue%3D%20%29%20int%20size",
+    "reachable": true
+  },
+  {
+    "id": "P04",
+    "start": "project:insurance:table:source:insurance_source:payment_source",
+    "target": "project:insurance:table:core:dbo:transactions",
+    "reachable": true
+  },
+  {
+    "id": "P05",
+    "start": "project:insurance:table:partner:public:claim_source",
+    "target": "project:insurance:api:enterprise-java-backend:GET:/api/v1/claims:src/main/java/com/enterprise/lineage/controller/InsuranceController.java:com.enterprise.lineage.controller.InsuranceController:claims:%40RequestParam%28defaultValue%3D%20%29%20int%20page%2C%40RequestParam%28defaultValue%3D%20%29%20int%20size",
+    "reachable": true
+  },
+  {
+    "id": "P06",
+    "start": "project:insurance:table:core:dbo:customers",
+    "target": "project:insurance:table:core:mart:customer_summary",
+    "reachable": true
+  },
+  {
+    "id": "P07",
+    "start": "project:insurance:table:core:dbo:customers",
+    "target": "project:insurance:table:source:insurance_source:customer_source",
+    "reachable": false
+  },
+  {
+    "id": "P08",
+    "start": "project:insurance:table:partner:public:claim_source",
+    "target": "project:insurance:api:enterprise-java-backend:GET:/api/v1/customers/{id}:src/main/java/com/enterprise/lineage/controller/CustomerController.java:com.enterprise.lineage.controller.CustomerController:get:%40PathVariable%20long%20id",
+    "reachable": false
+  }
+]

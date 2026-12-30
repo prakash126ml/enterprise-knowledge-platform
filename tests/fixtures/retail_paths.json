@@ -1,0 +1,14 @@
+[
+  {
+    "id": "P01",
+    "start": "project:retail:table:catalog:retail_catalog:products",
+    "target": "project:retail:api:shop:GET:/inventory/stock:api/StockController.java:shop.StockController:list:",
+    "reachable": true
+  },
+  {
+    "id": "P02",
+    "start": "project:retail:api:shop:GET:/inventory/stock:api/StockController.java:shop.StockController:list:",
+    "target": "project:retail:table:catalog:retail_catalog:products",
+    "reachable": false
+  }
+]
